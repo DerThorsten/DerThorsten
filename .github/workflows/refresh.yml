@@ -1,0 +1,43 @@
+# Refreshes this profile README and its images every week: fetches the current GitHub
+# numbers and regenerates everything with tools/github_profile.py from the
+# DerThorsten/DerThorsten.github.io repository. README.md and assets/ are generated;
+# edit the script there, not the files here.
+name: Refresh
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'   # Mondays, 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: DerThorsten/DerThorsten.github.io
+          path: portfolio
+
+      - uses: prefix-dev/setup-pixi@v0.11.4
+        with:
+          manifest-path: portfolio/pixi.toml
+
+      - name: Fetch the numbers and regenerate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pixi run --manifest-path portfolio/pixi.toml python -I portfolio/tools/github_profile.py --fetch
+          pixi run --manifest-path portfolio/pixi.toml python -I portfolio/tools/github_profile.py --out .
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets
+          git diff --cached --quiet || git commit -m "Refresh profile"
+          git push
