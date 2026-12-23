@@ -16,10 +16,10 @@
 <rect x="28" y="108" width="11" height="11" fill="#5a88d6"/>
 <text x="46" y="118" font-size="13" font-weight="600" letter-spacing=".5">TypeScript</text>
 <path transform="translate(135.8 106.5)" fill="#f1b51c" stroke="#f0f6fc" stroke-width="1" stroke-linejoin="round" d="M7,0L9.1,4.6L14,5.1L10.3,8.4L11.4,13.3L7,10.8L2.6,13.3L3.7,8.4L0,5.1L4.9,4.6Z"/>
-<text x="155.8" y="118" font-size="13" font-weight="600" letter-spacing=".5">4,916</text>
-<g transform="translate(216.10000000000002 106)" fill="none" stroke="#f0f6fc" stroke-width="1.8">
+<text x="155.8" y="118" font-size="13" font-weight="600" letter-spacing=".5">4,927</text>
+<g transform="translate(217.10000000000002 106)" fill="none" stroke="#f0f6fc" stroke-width="1.8">
 <circle cx="3" cy="2.5" r="2"/><circle cx="11" cy="2.5" r="2"/><circle cx="7" cy="12.5" r="2"/>
 <path d="M3,4.5V6.5Q3,8 4.5,8H9.5Q11,8 11,6.5V4.5M7,8V10.5"/>
 </g>
-<text x="237.10000000000002" y="118" font-size="13" font-weight="600" letter-spacing=".5">458</text>
+<text x="238.10000000000002" y="118" font-size="13" font-weight="600" letter-spacing=".5">474</text>
 </svg>
